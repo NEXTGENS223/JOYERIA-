@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAHY GOLD — Catálogo Virtual</title>
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --bg2: #0d0d12;
+      --gold: #d4af37;
+      --gold-2: #f5d06c;
+      --text: #e6e6ea;
+      --muted: #9ea0a8;
+      --card: #0c0c10cc;
+      --stroke: #1a1a22;
+      --accent: #ffd876;
+      --ok: #2ecc71;
+      --danger: #ff5c5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: radial-gradient(1200px 700px at 80% -10%, #2a2307 0%, transparent 60%),
+                  radial-gradient(900px 500px at -10% 110%, #1a162b 0%, transparent 60%),
+                  linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Fondo de destellos */
+    .sparkle {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, #000000aa, #00000033 60%, transparent);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Branding */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px #000) drop-shadow(0 0 32px #2a2307);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--gold);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .search {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      background: #0e0e13;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .search input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* Chips */
+    .chipbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--stroke);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 14px;
+      background: #0c0c10;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .chip.active, .chip:hover {
+      border-color: #3a2d10;
+      box-shadow: inset 0 0 0 1px #3a2d10, 0 0 16px #2a2307;
+      color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-card {
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, #0b0b0ecf, #0b0b0ea6);
+      border-radius: 22px;
+      padding: 26px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shine {
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(600px 280px at 20% -20%, #f1e4b01f, transparent 40%), 
+                  radial-gradient(500px 250px at 120% 120%, #ffe49a12, transparent 40%);
+      pointer-events: none;
+    }
+
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 4.2vw, 54px);
+      line-height: 1.05;
+      margin: 0 0 8px;
+      color: var(--gold-2);
+      text-shadow: 0 0 40px #2a230744;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(14px, 1.8vw, 16px);
+    }
+
+    .ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid #3a2d10;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #141317, #0d0d11);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px #2a230755;
+    }
+
+    .btn.primary {
+      background: linear-gradient(180deg, #2b2310, #141209);
+      color: #251c05;
+      border-color: #90722b;
+      box-shadow: inset 0 1px 0 #ffeab5, 0 12px 28px #2a230777;
+    }
+
+    .btn.primary span {
+      background: linear-gradient(180deg, var(--gold-2), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Carrusel Simple */
+    .hero-visual {
+      border: 1px solid var(--stroke);
+      background: radial-gradient(800px 200px at 50% -40%, #f8d0670f, transparent 60%), #0c0c11;
+      border-radius: 22px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      height: 360px;
+    }
+
+    .simple-carousel {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .simple-carousel .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .carousel-btn {
+      background: rgba(11, 11, 14, 0.7);
+      border: 1px solid var(--stroke);
+      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      font-size: 16px;
+      border: none;
+    }
+
+    .carousel-btn:hover {
+      background: var(--gold);
+      color: #251c05;
+    }
+
+    /* Grid de Productos */
+    .section {
+      margin: 42px 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      font-family: 'Cinzel', serif;
+      margin: 0;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      grid-column: span 4;
+      min-height: 320px;
+      position: relative;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0c0c11, #0b0b0e);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(42, 35, 7, 0.3);
+    }
+
+    .card .media {
+      position: relative;
+      height: 58%;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.12);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      backdrop-filter: blur(6px);
+      background: #0a0907bb;
+      border: 1px solid #5b4512;
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #1a1203;
+      border: 1px solid #6b4f12;
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .content {
+      padding: 14px;
+    }
+
+    .titlep {
+      margin: 0 0 6px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .price s {
+      color: #888;
+      font-size: 11px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ghost {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0f0f14;
+      color: var(--gold);
+      border: 1px solid #3a2d10;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .ghost:hover {
+      box-shadow: 0 10px 26px #2a230744;
+      transform: translateY(-2px);
+    }
+
+    .fav {
+      width: 44px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Panel de Detalle */
+    .panel {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(460px, 92%);
+      background: #0b0b0f;
+      border-left: 1px solid var(--stroke);
+      transform: translateX(110%);
+      transition: transform 0.3s ease;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel.show {
+      transform: none;
+    }
+
+    .panel header {
+      position: sticky;
+      top: 0;
+      background: #0b0b0f;
+      border-bottom: 1px solid var(--stroke);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel .body {
+      padding: 16px;
+      overflow: auto;
+      flex: 1;
+    }
+
+    .x {
+      border: 1px solid #3a2d10;
+      background: #0f0f14;
+      color: var(--gold);
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 6px 10px;
+      font-family: inherit;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      border: 1px solid #3a2d10;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+    }
+
+    .whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #124f2b;
+      background: linear-gradient(180deg, #0f1611, #0a0f0b);
+      color: #a2e0b7;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .whatsapp:hover {
+      box-shadow: 0 10px 26px rgba(26, 188, 156, 0.25);
+    }
+
+    /* Footer */
+    footer {
+      margin: 42px 0 8px;
+      padding: 24px 0;
+      border-top: 1px solid var(--stroke);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Mini brillos flotantes */
+    .glow {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, var(--gold-2), #0000 70%);
+      border-radius: 50%;
+      filter: blur(0.2px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .card {
+        grid-column: span 6;
+      }
+      
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-visual {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        min-height: 280px;
+      }
+      
+      .card .media {
+        height: 50%;
+      }
+      
+      .brand h1 {
+        font-size: 18px;
+      }
+      
+      .brand small {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      
+      .search input {
+        font-size: 14px;
+      }
+      
+      .hero-visual {
+        height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        grid-column: span 12;
+      }
+      
+      .chipbar, .sortbar {
+        justify-content: center;
+      }
+      
+      .ctas {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkle" class="sparkle" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container flex">
+      <div class="brand">
+        <img src="Imagen de WhatsApp 2025-08-14 a las 19.08.54_e5109c91.jpg" alt="NAHY GOLD" />
+        <div>
+          <h1>NAHY GOLD</h1>
+          <small>JEWELRY — .</small>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" 
+                  stroke="#a5a6ad" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="query" type="search" placeholder="Buscar joya (anillo, oro, esmeralda...)" />
+        </div>
+        <div class="chipbar" id="chipbar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <div class="wrap">
+      <section class="hero-card">
+        <div class="shine"></div>
+        <h2 class="title">Brilla con actitud.<br/>Luce <span style="background:linear-gradient(180deg, var(--gold-2), var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent">oro verdadero</span>.</h2>
+        <p class="subtitle">Un catálogo inmersivo con piezas seleccionadas. Filtra por categoría, descubre detalles en un panel deslizante y cómpralo al instante por WhatsApp.</p>
+        <div class="ctas">
+          <a href="#catalogo" class="btn primary"><span>Ver colección</span></a>
+          <a href="#novedades" class="btn">Novedades</a>
+          <a href="#ofertas" class="btn">Ofertas</a>
+        </div>
+      </section>
+      <aside class="hero-visual">
+        <div class="simple-carousel" id="carousel"></div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev">‹</button>
+          <button class="carousel-btn next">›</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="section" id="catalogo">
+      <h2>Catálogo Seleccionado</h2>
+      <div class="chipbar" id="sortbar"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <header>
+      <strong id="p-title">Detalle</strong>
+      <button class="x" id="close">Cerrar ✕</button>
+    </header>
+    <div class="body">
+      <img id="p-img" alt="pieza" style="width:100%; height:280px; object-fit:cover; border-radius:14px; border:1px solid var(--stroke)"/>
+      <div style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+        <span class="pill" id="p-cat"></span>
+        <span class="pill" id="p-mat"></span>
+        <span class="pill" id="p-size"></span>
+      </div>
+      <p id="p-desc" style="color:var(--muted); line-height:1.6"></p>
+      <div style="display:flex; align-items:baseline; gap:10px; margin-top:8px">
+        <div class="price" style="font-size:22px"><span id="p-price"></span><s id="p-old"></s></div>
+      </div>
+      <a id="wa" class="whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-6.29-3.03c.545 1.422 1.662 2.43 3.102 2.53.19.015.38.022.57.03.124.008.248.012.372.012.434 0 .866-.05 1.286-.149 1.04-.248 1.913-.69 2.54-1.318a5.418 5.418 0 001.319-2.541c.101-.42.15-.85.15-1.286 0-.434-.05-.866-.149-1.286-.15-.632-.397-1.219-.744-1.757a5.435 5.435 0 00-1.318-1.58 5.417 5.417 0 00-1.758-.744c-.42-.1-.85-.15-1.285-.15h-.057a5.489 5.489 0 00-3.645 1.413 5.462 5.462 0 00-1.661 3.796c0 .31.03.619.074.924.05.273.12.545.223.806M12 0a12 12 0 00-9.364 19.527L0 24l4.473-2.636A12 12 0 1012 0m0 21.429a9.429 9.429 0 11-.001-18.857 9.429 9.429 0 010 18.857"/>
+        </svg>
+        Comprar por WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <footer class="container">
+    © <span id="year"></span> NAHY GOLD Jewelry · Hecho Por NEXTGENS.SOLUTIONS
+  </footer>
+
+  <script>
+    // CONFIGURACIÓN
+    const PHONE = "+57 320 5498867"; // Reemplaza con tu número de WhatsApp
+
+    // DATOS DE PRODUCTOS
+    const productos = [
+   
+      { 
+        id: "n1", 
+        nombre: "Topos de Oro", 
+
+        categoria: "Collares", 
+        material: "Oro 18K", 
+        talla: "45 cm", 
+        precio: 980000, 
+        antes: 0, 
+        envio: "Gratis", 
+        etiqueta: "Top", 
+        descuento: "", 
+        imagen: "ID1.JPG", 
+        desc: "TOPOS DE ORO DIAMANTAOD" 
+      },
+      { 
+        id: "b1", 
+        nombre: "Topos de flor", 
+        categoria: "Pulseras", 
+        material: "Oro 14K", 
+        talla: "18 cm", 
+        precio: 720000, 
+        antes: 850000, 
+        envio: "Gratis", 
+        etiqueta: "Oferta", 
+        descuento: "-15%", 
+        imagen: "ID2.JPG", 
+
+        desc: "Eslabón plano de textura satinada y cierre seguro. Versátil y elegante." 
+      },
+      { 
+        id: "e1", 
+        nombre: "Aretes de Estrella", 
+        categoria: "Aretes", 
+        material: "Oro 18K · Diamante", 
+        talla: "8 mm", 
+        precio: 1150000, 
+        antes: 0, 
+        envio: "Gratis", 
+        etiqueta: "Fino", 
+        descuento: "", 
+        imagen: "ID3.JPG", 
+
+        desc: "Diseño tipo stud con destello impecable. Perfecto para uso diario o eventos." 
+      },
+     
+    ];
+
+    const categorias = ["Todo", "Anillos", "Collares", "Pulseras", "Aretes"];
+    const ordenes = [
+      { id: "pop", label: "Destacados" },
+      { id: "asc", label: "Precio ↑" },
+      { id: "desc", label: "Precio ↓" }
+    ];
+
+    // INICIALIZACIÓN DE COMPONENTES
+    document.addEventListener('DOMContentLoaded', () => {
+      initChips();
+      initSort();
+      initCarousel();
+      initPanel();
+      initSparkles();
+      render();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // FUNCIONES DE INICIALIZACIÓN
+    function initChips() {
+      const chipbar = document.getElementById('chipbar');
+      categorias.forEach(c => {
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.textContent = c;
+        chip.dataset.value = c;
+        chipbar.appendChild(chip);
+      });
+      chipbar.firstChild.classList.add('active');
+      chipbar.addEventListener('click', handleChipClick);
+    }
+
+    function initSort() {
+      const sortbar = document.getElementById('sortbar');
+      ordenes.forEach(o => {
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.textContent = o.label;
+        chip.dataset.sort = o.id;
+        sortbar.appendChild(chip);
+      });
+      sortbar.firstChild.classList.add('active');
+      sortbar.addEventListener('click', handleSortClick);
+    }
+
+    function initCarousel() {
+      const carousel = document.getElementById('carousel');
+      const slides = [
+     
+    
+        'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1200&auto=format&fit=crop'
+      ];
+
+      let currentSlide = 0;
+
+      // Crear slides
+      slides.forEach((src, i) => {
+        const slide = document.createElement('img');
+        slide.className = 'slide';
+        slide.src = src;
+        slide.alt = `Joya destacada ${i + 1}`;
+        slide.style.transform = `translateX(${i * 100}%)`;
+        carousel.appendChild(slide);
+      });
+
+      // Controles
+      document.querySelector('.prev').addEventListener('click', prevSlide);
+      document.querySelector('.next').addEventListener('click', nextSlide);
+
+      // Auto-avance
+      setInterval(nextSlide, 5000);
+
+      function updateCarousel() {
+        const slides = document.querySelectorAll('.slide');
+        slides.forEach((slide, i) => {
+          slide.style.transform = `translateX(${100 * (i - currentSlide)}%)`;
+        });
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        updateCarousel();
+      }
+
+      function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        updateCarousel();
+      }
+    }
+
+    function initPanel() {
+      const panel = document.getElementById('panel');
+      const close = document.getElementById('close');
+      
+      close.addEventListener('click', () => {
+        panel.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      });
+      
+      panel.addEventListener('click', (e) => {
+        if (e.target === panel) close.click();
+      });
+    }
+
+    function initSparkles() {
+      const cvs = document.getElementById('sparkle');
+      const ctx = cvs.getContext('2d');
+      let W, H, sps = [];
+      const S = 88;
+
+      function resize() {
+        W = cvs.width = innerWidth;
+        H = cvs.height = innerHeight;
+        sps = Array.from({ length: S }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 1,
+          v: Math.random() * 0.3 + 0.05
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      (function loop() {
+        ctx.clearRect(0, 0, W, H);
+        sps.forEach(s => {
+          s.a += s.v * 0.02;
+          s.y += Math.sin(s.a) * 0.2;
+          s.x += Math.cos(s.a) * 0.05;
+          if (s.x < 0) s.x = W;
+          if (s.x > W) s.x = 0;
+          if (s.y > H) s.y = 0;
+          
+          const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 10);
+          g.addColorStop(0, 'rgba(245, 208, 108, .15)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 10, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // MANEJADORES DE EVENTOS
+    function handleChipClick(e) {
+      if (e.target.classList.contains('chip')) {
+        document.querySelectorAll('#chipbar .chip').forEach(c => c.classList.remove('active'));
+        e.target.classList.add('active');
+        render();
+      }
+    }
+
+    function handleSortClick(e) {
+      if (e.target.classList.contains('chip')) {
+        document.querySelectorAll('#sortbar .chip').forEach(c => c.classList.remove('active'));
+        e.target.classList.add('active');
+        render();
+      }
+    }
+
+    // FUNCIONES PRINCIPALES
+    function formatoCOP(n) {
+      return n ? n.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }) : '';
+    }
+
+    function render() {
+      const activeSection = window.location.hash.substring(1) || 'catalogo';
+      const activeCat = document.querySelector('#chipbar .chip.active')?.dataset.value || 'Todo';
+      const activeSort = document.querySelector('#sortbar .chip.active')?.dataset.sort || 'pop';
+      const text = document.getElementById('query').value.trim().toLowerCase();
+
+      let data = productos.filter(p => activeCat === 'Todo' ? true : p.categoria === activeCat);
+      
+      // Filtro por sección
+      if (activeSection === 'novedades') {
+        data = data.filter(p => p.etiqueta === 'Nuevo' || p.etiqueta === 'Top');
+      } else if (activeSection === 'ofertas') {
+        data = data.filter(p => p.descuento);
+      }
+      
+      // Filtro por búsqueda
+      if (text) {
+        data = data.filter(p => 
+          (p.nombre + p.categoria + p.material).toLowerCase().includes(text)
+        );
+      }
+      
+      // Ordenamiento
+      if (activeSort === 'asc') data.sort((a, b) => a.precio - b.precio);
+      if (activeSort === 'desc') data.sort((a, b) => b.precio - a.precio);
+
+      renderGrid(data);
+    }
+
+    function renderGrid(data) {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      
+      if (data.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted)">
+            <h3>No se encontraron productos</h3>
+            <p>Prueba con otros filtros o términos de búsqueda</p>
+          </div>
+        `;
+        return;
+      }
+
+      data.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.innerHTML = `
+          <div class="media">
+            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy"/>
+            ${p.etiqueta ? `<span class='badge'>${p.etiqueta}</span>` : ''}
+            ${p.descuento ? `<span class='discount'>${p.descuento}</span>` : ''}
+          </div>
+          <div class="content">
+            <h3 class="titlep">${p.nombre}</h3>
+            <div class="meta">
+              <span>${p.material}</span>
+              <span class="price">${formatoCOP(p.precio)} ${p.antes ? `<s>${formatoCOP(p.antes)}</s>` : ''}</span>
+            </div>
+            <div class="actions">
+              <button class="ghost ver">Ver detalle</button>
+              <button class="ghost fav" title="Favorito">❤</button>
+            </div>
+          </div>
+        `;
+        
+        card.querySelector('.ver').addEventListener('click', () => openPanel(p));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter') openPanel(p) });
+        grid.appendChild(card);
+      });
+    }
+
+    function openPanel(p) {
+      const panel = document.getElementById('panel');
+      const pImg = document.getElementById('p-img');
+      const pTitle = document.getElementById('p-title');
+      const pCat = document.getElementById('p-cat');
+      const pMat = document.getElementById('p-mat');
+      const pSize = document.getElementById('p-size');
+      const pDesc = document.getElementById('p-desc');
+      const pPrice = document.getElementById('p-price');
+      const pOld = document.getElementById('p-old');
+      const wa = document.getElementById('wa');
+
+      pImg.src = p.imagen;
+      pImg.alt = p.nombre;
+      pTitle.textContent = p.nombre;
+      pCat.textContent = p.categoria;
+      pMat.textContent = p.material;
+      pSize.textContent = p.talla;
+      pDesc.textContent = p.desc;
+      pPrice.textContent = formatoCOP(p.precio);
+      pOld.textContent = p.antes ? formatoCOP(p.antes) : '';
+
+      const msg = encodeURIComponent(
+        `Hola NAHY GOLD, me interesa la pieza *${p.nombre}* (ID ${p.id}). ¿Está disponible?`
+      );
+      const phone = encodeURIComponent(PHONE.replace(/\s/g, ''));
+      wa.href = `https://wa.me/${phone}?text=${msg}`;
+
+      panel.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // EVENTOS GLOBALES
+    document.getElementById('query').addEventListener('input', render);
+
+    // Scroll suave para las secciones
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          window.history.pushState(null, null, this.getAttribute('href'));
+          render();
+        }
+      });
+    });
+
+    // Manejar cambios en el hash de la URL
+    window.addEventListener('hashchange', render);
+  </script>
+</body>
+</html>
